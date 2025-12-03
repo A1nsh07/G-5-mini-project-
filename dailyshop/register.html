@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">    
+    <title>Daily Shop | Account Page</title>
+    
+    <!-- Font awesome -->
+    <link href="css/font-awesome.css" rel="stylesheet">
+    <!-- Bootstrap -->
+    <link href="css/bootstrap.css" rel="stylesheet">   
+    <!-- SmartMenus jQuery Bootstrap Addon CSS -->
+    <link href="css/jquery.smartmenus.bootstrap.css" rel="stylesheet">
+    <!-- Product view slider -->
+    <link rel="stylesheet" type="text/css" href="css/jquery.simpleLens.css">    
+    <!-- slick slider -->
+    <link rel="stylesheet" type="text/css" href="css/slick.css">
+    <!-- price picker slider -->
+    <link rel="stylesheet" type="text/css" href="css/nouislider.css">
+    <!-- Theme color -->
+    <link id="switcher" href="css/theme-color/blue-theme.css" rel="stylesheet">
+    <!-- Top Slider CSS -->
+    <link href="css/sequence-theme.modern-slide-in.css" rel="stylesheet" media="all">
+
+    <!-- Main style sheet -->
+    <link href="css/style.css" rel="stylesheet">    
+
+    <!-- Google Font -->
+    <link href='https://fonts.googleapis.com/css?family=Lato' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Raleway' rel='stylesheet' type='text/css'>
+    <style>
+      /* ----------- General Styles ----------- */
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-y: auto;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ----------- Background ----------- */
+body {
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.8), rgba(33, 33, 33, 0.9)), 
+                url('https://images.unsplash.com/photo-1741547905925-90f7260ca9c7?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxmZWF0dXJlZC1waG90b3MtZmVlZHwzMHx8fGVufDB8fHx8fA%3D%3D') no-repeat center center/cover;
+}
+
+/* ----------- Header ----------- */
+#aa-header {
+    background: rgba(223, 213, 213, 0.85);
+    padding: 10px 0;
+    text-align: center;
+    color: white;
+}
+
+.aa-logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+/* ----------- Navigation ----------- */
+#menu {
+    background: #a4a0a0;
+    padding: 15px;
+    text-align: center;
+    color: white;
+}
+
+/* ----------- Form Container ----------- */
+.form-box {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    border-radius: 12px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+    margin: 50px auto;
+}
+
+/* ----------- Input Fields ----------- */
+.input-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    transition: 0.3s ease-in-out;
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.input-group input:focus {
+    border: 2px solid #ff9800;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ----------- Submit Button ----------- */
+.submit-btn {
+    width: 100%;
+    background: #ff9800;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    box-shadow: 0 0 8px rgba(255, 152, 0, 0.5);
+}
+
+.submit-btn:hover {
+    background: #e68900;
+    box-shadow: 0 0 12px rgba(255, 152, 0, 0.8);
+}
+
+/* ----------- Footer ----------- */
+#aa-footer {
+    background: #504f4f;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* ----------- Fade-in Animation ----------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+    </style>
+  </head>
+  <body>
+    <!-- Header Section -->
+<header id="aa-header">
+  
+  <div class="aa-header-bottom">
+      <div class="container">
+          <div class="aa-header-bottom-area">
+              <div class="aa-logo">
+                  <a href="/">
+                      <span class="fa fa-shopping-cart"></span>
+                      <p>daily<strong>Shop</strong> <span>Your Shopping Partner</span></p>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+</header>
+
+<!-- Navigation Menu -->
+<section id="menu">
+  <div class="container">
+      <div class="menu-area">
+          <div class="navbar navbar-default">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                  <span class="sr-only">Toggle navigation</span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+                  <span class="icon-bar"></span>
+              </button>
+              <div class="navbar-collapse collapse">
+                  <h4>Home / Register</h4>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+<!-- Registration Form -->
+<section id="aa-myaccount">
+  <div class="container">
+      <div class="form-box">
+          <h2>Create Account</h2>
+          <form id="registerForm" action="RegResponse" method="post">
+              <div class="input-group">
+                  <label for="UName">Your Name<span>*</span></label>
+                  <input type="text" id="UName" name="UName" placeholder="Enter your username" required>
+              </div>
+
+              <div class="input-group">
+                  <label for="Email">Email address<span>*</span></label>
+                  <input type="email" id="Email" name="Email" placeholder="Enter your email" required>
+              </div>
+
+              <div class="input-group">
+                  <label for="Pass">Password<span>*</span></label>
+                  <input type="password" id="Pass" name="Pass" placeholder="Enter your password" required>
+                  <h6 style="color: rgb(244, 186, 186)">Passwords must be at least 6 characters.</h6>
+              </div>
+
+              <div class="input-group">
+                  <label for="ConfirmPass">Confirm Password<span>*</span></label>
+                  <input type="password" id="ConfirmPass" name="ConfirmPass" placeholder="Confirm your password" required>
+              </div>
+
+              <p id="errorMessage"></p>
+              <h6 style="color: rgb(244, 186, 186)">By creating an account or logging in, you agree to Amazon’s Conditions of Use and Privacy Policy.</h6>
+
+              <button type="submit" class="submit-btn">Register</button>
+          </form>
+      </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer id="aa-footer">
+  <div class="container">
+      <div class="aa-footer-bottom-area">
+          <p>Designed by <a href="#">Ayush</a></p>
+      </div>
+  </div>
+</footer>
+  <!-- Login Modal -->  
+  <div class="modal fade" id="login-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">                      
+        <div class="modal-body">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+          <h4>Login or Register</h4>
+          <form class="aa-login-form" action="loginprocess" method="post">
+            <label for="">Username or Email address<span>*</span></label>
+            <input type="text" placeholder="Username or email" name="LoEmail">
+            <label for="">Password<span>*</span></label>
+            <input type="password" placeholder="Password" name="LoPass">
+            <button class="aa-browse-btn" type="submit">Login</button>
+            <label for="rememberme" class="rememberme"><input type="checkbox" id="rememberme"> Remember me </label>
+            <p class="aa-lost-password"><a href="#">Lost your password?</a></p>
+            <div class="aa-register-now">
+              Don't have an account?<a href="register">Register now!</a>
+            </div>
+          </form>
+        </div>                        
+      </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+  </div> 
+
+
+    
+  <!-- jQuery library -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+  <!-- Include all compiled plugins (below), or include individual files as needed -->
+  <script src="js/bootstrap.js"></script>  
+  <!-- SmartMenus jQuery plugin -->
+  <script type="text/javascript" src="js/jquery.smartmenus.js"></script>
+  <!-- SmartMenus jQuery Bootstrap Addon -->
+  <script type="text/javascript" src="js/jquery.smartmenus.bootstrap.js"></script>  
+  <!-- To Slider JS -->
+  <script src="js/sequence.js"></script>
+  <script src="js/sequence-theme.modern-slide-in.js"></script>  
+  <!-- Product view slider -->
+  <script type="text/javascript" src="js/jquery.simpleGallery.js"></script>
+  <script type="text/javascript" src="js/jquery.simpleLens.js"></script>
+  <!-- slick slider -->
+  <script type="text/javascript" src="js/slick.js"></script>
+  <!-- Price picker slider -->
+  <script type="text/javascript" src="js/nouislider.js"></script>
+  <!-- Custom js -->
+  <script src="js/custom.js"></script> 
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function(event) {
+        let username = document.getElementById("UName").value.trim();
+        let email = document.getElementById("Email").value.trim();
+        let password = document.getElementById("Pass").value;
+        let confirmPassword = document.getElementById("ConfirmPass").value;
+        let errorMessage = document.getElementById("errorMessage");
+    
+        errorMessage.style.display = "none"; // Hide error message initially
+    
+        // Basic validation
+        if (username === "" || email === "" || password === "" || confirmPassword === "") {
+            errorMessage.textContent = "All fields are required.";
+            errorMessage.style.display = "block";
+            event.preventDefault();
+            return;
+        }
+    
+        // Email validation
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            errorMessage.textContent = "Please enter a valid email address.";
+            errorMessage.style.display = "block";
+            event.preventDefault();
+            return;
+        }
+    
+        // Password match validation
+        if (password !== confirmPassword) {
+            errorMessage.textContent = "Passwords do not match.";
+            errorMessage.style.display = "block";
+            event.preventDefault();
+            return;
+        }
+    
+        // Password strength validation
+        if (password.length < 6) {
+            errorMessage.textContent = "Password must be at least 6 characters long.";
+            errorMessage.style.display = "block";
+            event.preventDefault();
+            return;
+        }
+    });
+    </script>  
+
+  </body>
+</html>

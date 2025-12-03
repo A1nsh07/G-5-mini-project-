@@ -1,0 +1,52 @@
+#head-banner {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.parallax-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.parallax-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.head-banner-area {
+  position: relative;
+  z-index: 1;
+  color: #000;
+}
+
+.head-banner-content h1 {
+  font-size: 80px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.head-banner-content .breadcrumb {
+  font-size: 18px;
+  color: #333;
+  text-transform: capitalize;
+}
+
+.head-banner-content .breadcrumb li {
+  display: inline;
+  font-weight: 500;
+}
+
+.head-banner-content .breadcrumb li.active {
+  color: gray;
+}

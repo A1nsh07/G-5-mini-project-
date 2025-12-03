@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Slideshow</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #c78b5f;
+        }
+        .slideshow-container {
+            position: relative;
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+        }
+        .slides {
+            display: flex;
+            width: 500%;
+            transition: transform 1.5s ease-in-out;
+        }
+        .slide {
+            position: relative;
+            width: 100vw;
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .slide-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            transform: scale(1.2);
+        }
+        .text-content {
+            max-width: 50%;
+            color: #fff;
+            text-align: center;
+            opacity: 0;
+        }
+        .text-content h1 {
+            font-size: 5rem;
+            font-weight: bold;
+        }
+        .shop-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #fff;
+            color: #000;
+            font-weight: bold;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 15px;
+            transition: background 0.3s, transform 0.3s;
+            opacity: 0;
+        }
+        .shop-btn:hover {
+            background: #f4d03f;
+            transform: scale(1.1);
+        }
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+        }
+        .nav-dot {
+            width: 15px;
+            height: 15px;
+            background: #fff;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .nav-dot.active {
+            background: #f4d03f;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <div class="slides">
+            <div class="slide" data-animation="bottom">
+                <div class="slide-image" style="background-image: url('slideshow-1_f9506a0f-cd22-46e1-89e6-dfb216eda48b_1920x950dc0b.jpg');"></div>
+                <div class="text-content">
+                    <h1>FIND YOUR <span style="color: yellow">PERFECT</span></h1>
+                    <p>Uncompromising in style, quality, and performance.</p>
+                    <a href="#" class="shop-btn">SHOP THE COLLECTION</a>
+                </div>
+            </div>
+            <div class="slide" data-animation="left">
+                <div class="slide-image" style="background-image: url('slideshow-2_776428d6-b3e7-4a7f-9fe5-d18ba9b28a8f_1920x9500b63.jpg');"></div>
+                <div class="text-content">
+                    <h1>STYLE THAT <span style="color: yellow">INSPIRES</span></h1>
+                    <p>Trendy, bold, and made for you.</p>
+                    <a href="#" class="shop-btn">EXPLORE NOW</a>
+                </div>
+            </div>
+            <div class="slide" data-animation="right">
+                <div class="slide-image" style="background-image: url('slideshow-3_8d153831-1053-4b01-9846-85b389bc650a_1920x9500120.jpg');"></div>
+                <div class="text-content">
+                    <h1>LOOK <span style="color: yellow">ELEGANT</span></h1>
+                    <p>Timeless fashion for every occasion.</p>
+                    <a href="#" class="shop-btn">VIEW COLLECTION</a>
+                </div>
+            </div>
+            <div class="slide" data-animation="zoom">
+                <div class="slide-image" style="background-image: url('slideshow-4.jpg');"></div>
+                <div class="text-content">
+                    <h1>LIMITED <span style="color: yellow">EDITION</span></h1>
+                    <p>Get them before they're gone.</p>
+                    <a href="#" class="shop-btn">SHOP NOW</a>
+                </div>
+            </div>
+            <div class="slide" data-animation="fade">
+                <div class="slide-image" style="background-image: url('slideshow-5.jpg');"></div>
+                <div class="text-content">
+                    <h1>BE <span style="color: yellow">BOLD</span></h1>
+                    <p>Embrace the season with style.</p>
+                    <a href="#" class="shop-btn">DISCOVER</a>
+                </div>
+            </div>
+        </div>
+        <div class="navigation">
+            <div class="nav-dot" onclick="goToSlide(0)"></div>
+            <div class="nav-dot" onclick="goToSlide(1)"></div>
+            <div class="nav-dot" onclick="goToSlide(2)"></div>
+            <div class="nav-dot" onclick="goToSlide(3)"></div>
+            <div class="nav-dot" onclick="goToSlide(4)"></div>
+        </div>
+    </div>
+    <script>
+        let currentSlide = 0;
+const slides = document.querySelector('.slides');
+const slideElements = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.nav-dot');
+let autoSlideInterval;
+
+function showSlide(index) {
+    if (index >= slideElements.length) index = 0;
+    if (index < 0) index = slideElements.length - 1;
+    currentSlide = index;
+
+    slides.style.transform = `translateX(-${index * 100}vw)`;
+
+    dots.forEach(dot => dot.classList.remove('active'));
+    dots[index].classList.add('active');
+
+    animateSlide(slideElements[index]);
+
+    clearInterval(autoSlideInterval);
+    autoPlay();
+}
+
+function autoPlay() {
+    autoSlideInterval = setInterval(() => {
+        showSlide(currentSlide + 1);
+    }, 6000);
+}
+
+function animateSlide(slide) {
+    let animationType = slide.dataset.animation;
+    let textContent = slide.querySelector('.text-content');
+    let shopBtn = slide.querySelector('.shop-btn');
+    let bgImage = slide.querySelector('.slide-image');
+
+    gsap.killTweensOf([textContent, shopBtn, bgImage]);
+
+    // Background image zoom effect
+    gsap.fromTo(bgImage, { scale: 1.3 }, { scale: 1, duration: 5 });
+
+    // Different text animations for different slides
+    if (animationType === "bottom") {
+        gsap.fromTo(textContent, { opacity: 0, y: 100 }, { opacity: 1, y: 0, duration: 2 });
+    } else if (animationType === "left") {
+        gsap.fromTo(textContent, { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: 2 });
+    } else if (animationType === "right") {
+        gsap.fromTo(textContent, { opacity: 0, x: 100 }, { opacity: 1, x: 0, duration: 2 });
+    } else if (animationType === "zoom") {
+        gsap.fromTo(textContent, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 2 });
+    } else if (animationType === "fade") {
+        gsap.fromTo(textContent, { opacity: 0 }, { opacity: 1, duration: 2 });
+    }
+
+    // Button animation
+    gsap.fromTo(shopBtn, { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 2, delay: 0.5 });
+}
+
+// Ensure the first slide is animated on page load
+window.onload = () => {
+    animateSlide(slideElements[0]);
+    dots[0].classList.add("active");
+    autoPlay();
+};
+
+dots.forEach((dot, i) => {
+    dot.addEventListener("click", () => showSlide(i));
+});
+
+    </script>
+</body>
+</html>
